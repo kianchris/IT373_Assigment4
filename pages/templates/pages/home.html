@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kian Anatomy Library</title>
+    <link rel="icon" type="image/jpeg" href="{% static 'pages/OIP.jpg' %}">
+    <link rel="shortcut icon" type="image/jpeg" href="{% static 'pages/OIP.jpg' %}">
+    <link rel="apple-touch-icon" type="image/jpeg" href="{% static 'pages/OIP.jpg' %}">
+    <style>
+
+        .favicon-img {
+            width: 48px;
+            height: 48px;
+            vertical-align: middle;
+            margin-right: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+    </style>
+
+    <style>
+
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #faf7f5, #e4d1c0);
+            color: #2d2d2d;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(90deg, #b91c1c, #d97706);
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 5px solid #7f1d1d;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            color: #fde68a;
+            margin-top: 5px;
+        }
+
+        main {
+            flex: 1;
+            padding: 40px 8%;
+        }
+
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .book {
+            background: #fff;
+            border-left: 8px solid #b91c1c;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: 0.3s ease;
+        }
+
+        .book:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+        }
+
+        .book h2 {
+            font-size: 1.3rem;
+            color: #b91c1c;
+            margin-bottom: 8px;
+        }
+
+        .book p {
+            font-size: 0.95rem;
+            color: #374151;
+            margin: 5px 0;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: #fee2e2;
+            color: #7f1d1d;
+            padding: 4px 10px;
+            margin: 3px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .category-section {
+            margin-top: 60px;
+            background: #fff;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .category-section h2 {
+            color: #b91c1c;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        li {
+            background: #fecaca;
+            color: #7f1d1d;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        li:hover {
+            background: #fca5a5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #7f1d1d;
+            color: #fff;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 30px 6%;
+            }
+
+            header {
+                padding: 30px 15px;
+            }
+
+            .book-list {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            header p {
+                font-size: 0.85rem;
+            }
+
+            .book h2 {
+                font-size: 1.1rem;
+            }
+
+            .category-section h2 {
+                font-size: 1.2rem;
+            }
+
+            li {
+                font-size: 0.9rem;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🧬 Kian Anatomy Library</h1>
+    <p>Explore the human body, one chapter at a time.</p>
+</header>
+
+<main>
+    <section class="book-section">
+        <div class="book-list">
+            {% for book in books %}
+                <div class="book">
+                    <h2>{{ book.title }}</h2>
+                    <p><strong>Author:</strong> {{ book.author.name }}</p>
+                    <p><strong>Published:</strong> {{ book.published|date:"F d, Y" }}</p>
+                    <p><strong>Categories:</strong><br>
+                        {% for category in book.categories.all %}
+                            <span class="category-tag">{{ category.name }}</span>
+                        {% endfor %}
+                    </p>
+                </div>
+            {% empty %}
+                <p>No anatomy materials available yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="category-section">
+        <h2>🏷 Study Topics</h2>
+        <ul>
+            {% for category in categories %}
+                <li>{{ category.name }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+</main>
+
+<footer>
+    © 2025 Kian Anatomy Library — Learn the Body, Know Yourself.
+</footer>
+
+</body>
+</html>
